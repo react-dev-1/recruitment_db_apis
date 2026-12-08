@@ -9,7 +9,7 @@ import { CandidatesModule } from "../candidates/candidates.module";
 import { JobsModule } from "../jobs/jobs.module";
 
 @Module({
-    imports: [TypeOrmModule.forFeature([Skill, JobSkill, CandidateSkill]), CandidatesModule, JobsModule],
+    imports: [TypeOrmModule.forFeature([Skill, JobSkill, CandidateSkill])],
     controllers: [SkillsController],
     providers: [SkillsService],
 })

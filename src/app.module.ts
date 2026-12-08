@@ -8,10 +8,13 @@ import { UsersModule } from './users/users.module';
 import { JobsModule } from './jobs/jobs.module';
 import { ApplicationsModule } from './applications/applications.module';
 import { SkillsModule } from './skills/skills.module';
+import { ReportsModule } from './reports/reports.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot(),
+    ConfigModule.forRoot({
+      envFilePath: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
+    }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -33,6 +36,7 @@ import { SkillsModule } from './skills/skills.module';
     JobsModule,
     ApplicationsModule,
     SkillsModule,
+    ReportsModule
   ],
   controllers: [AppController],
   providers: [AppService],

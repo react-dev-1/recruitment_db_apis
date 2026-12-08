@@ -77,6 +77,9 @@ VALUES
      'Contract', 'Senior', 100000.00, 150000.00, 'closed'),
     ((SELECT id FROM users WHERE email = 'john@company.com'),
      'QA Engineer', 'Test web applications and APIs', 'Testing, SQL',
+     'Full-time', 'Mid', 75000.00, 105000.00, 'open'),
+     ((SELECT id FROM users WHERE email = 'john@company.com'),
+     'QA Test Engineer', 'Test web applications and APIs', 'Testing, SQL, Jest',
      'Full-time', 'Mid', 75000.00, 105000.00, 'open');
 
 INSERT INTO job_postings (job_id, platform_name, post_url, published_at, expires_at)
@@ -95,21 +98,28 @@ VALUES
      TIMESTAMP '2023-10-18 08:00:00', TIMESTAMP '2023-11-18 08:00:00');
 
 INSERT INTO applications
-    (candidate_id, job_id, applied_at, source, stage, status, rejection_reason)
+    (candidate_id, job_id, applied_at, hired_at, source, stage, status, rejection_reason)
 VALUES
     ((SELECT id FROM candidates WHERE email = 'aisha@example.com'),
      (SELECT id FROM jobs WHERE title = 'Backend Developer'),
-     TIMESTAMP '2023-10-15 10:00:00', 'LinkedIn', 'interview', 'in_progress', NULL),
+     TIMESTAMP '2023-10-15 10:00:00', NULL, 'LinkedIn', 'interview', 'in_progress', NULL),
     ((SELECT id FROM candidates WHERE email = 'john@example.com'),
      (SELECT id FROM jobs WHERE title = 'Backend Developer'),
-     TIMESTAMP '2023-10-16 11:30:00', 'Referral', 'screening', 'in_progress', NULL),
+     TIMESTAMP '2023-10-16 11:30:00', NULL, 'Referral', 'screening', 'in_progress', NULL),
     ((SELECT id FROM candidates WHERE email = 'aisha@example.com'),
      (SELECT id FROM jobs WHERE title = 'Frontend Developer'),
-     TIMESTAMP '2023-10-17 09:15:00', 'Website', 'applied', 'rejected',
+     TIMESTAMP '2023-10-17 09:15:00', NULL, 'Website', 'applied', 'rejected',
      'Lack of React experience'),
     ((SELECT id FROM candidates WHERE email = 'priya@example.com'),
      (SELECT id FROM jobs WHERE title = 'QA Engineer'),
-     TIMESTAMP '2023-10-19 10:00:00', 'Company Website', 'screening', 'in_progress', NULL);
+     TIMESTAMP '2023-10-19 10:00:00', NULL, 'Company Website', 'screening', 'in_progress', NULL),
+     ((SELECT id FROM candidates WHERE email = 'aisha@example.com'),
+     (SELECT id FROM jobs WHERE title = 'Data Scientist'),
+     TIMESTAMP '2023-10-17 09:15:00', TIMESTAMP '2023-10-30 09:15:00', 'Website', 'hired', 'rejected',
+     'Lack of React experience'),
+    ((SELECT id FROM candidates WHERE email = 'priya@example.com'),
+     (SELECT id FROM jobs WHERE title = 'Data Scientist'),
+     TIMESTAMP '2023-10-19 10:00:00', TIMESTAMP '2023-10-30 09:15:00', 'Company Website', 'hired', 'in_progress', NULL);
 
 INSERT INTO skills (name, category)
 VALUES

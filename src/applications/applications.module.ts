@@ -7,7 +7,7 @@ import { CandidatesModule } from "../candidates/candidates.module";
 import { JobsModule } from "../jobs/jobs.module";
 
 @Module({
-    imports: [TypeOrmModule.forFeature([Application]), CandidatesModule, JobsModule],
+    imports: [TypeOrmModule.forFeature([Application])],
     controllers: [ApplicationsController],
     providers: [ApplicationsService]
 })

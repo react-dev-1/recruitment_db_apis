@@ -108,7 +108,7 @@ export class ApplicationsService {
   async getApplicationByJob(id: number, jobId: number): Promise<{
     application: ApplicationResponse
   }> {
-    const job = await this.jobsService.getJobById(jobId);
+    await this.jobsService.getJobById(jobId);
     
     const application = await this.applicationRepository.findOne({
       where: {id, job_id: jobId},

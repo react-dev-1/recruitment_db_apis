@@ -6,6 +6,7 @@ export interface Application {
   candidate_id: number,
   job_id: number,
   applied_at: Date | null,
+  hired_at: Date | null,
   source: string | null,
   stage: ApplicationStage | null,  
   status: ApplicationStatus,

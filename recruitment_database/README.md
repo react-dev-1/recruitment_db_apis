@@ -21,7 +21,8 @@ Use pgAdmin or another PostgreSQL client. For a clean first run:
 1. Connect to the default `postgres` database and create a database or execute only `CREATE DATABASE recruitment_db;` to create one. 
 2. Connect to `recruitment_db`. Run the `CREATE TABLE` statements in `schema.sql`, starting at `CREATE TABLE users`.
 3. Run `sample_data.sql` after creating all tables. Since the IDs are to be generated automatically the insert statements omit the ID columns.
-4. Run `queries.sql` to inspect each result set.
+4. Optionally run `generated_data.sql` after `sample_data.sql` to add randomized bulk data (1,000 jobs, 10,000 candidates, and up to 100,000 applications).
+5. Run `queries.sql` to inspect each result set.
 
 The above schema and seed scripts are intended to be run once on an empty database, and re-running it in the same database will fail due to existing database and tables, or duplicate sample rows may violate constraints.
 
@@ -31,6 +32,7 @@ The above schema and seed scripts are intended to be run once on an empty databa
 
 - `schema.sql` creates the database tables, primary keys, foreign keys, and constraints.
 - `sample_data.sql` inserts sample users, candidates, jobs, applications, skills, and related records. ID columns are auto-incremented by PostgreSQL.
+- `generated_data.sql` inserts randomized bulk jobs, candidates, skill associations, and applications.
 - `queries.sql` runs the three queries below and one duplicate-application.
 
 ### Queries in `queries.sql`

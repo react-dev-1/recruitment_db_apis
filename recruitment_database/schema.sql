@@ -109,3 +109,5 @@ CREATE TABLE job_skills (
   PRIMARY KEY (job_id, skill_id)
 );
 
+ALTER TABLE applications
+ADD COLUMN hired_at TIMESTAMP;

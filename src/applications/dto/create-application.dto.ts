@@ -8,6 +8,11 @@ export class CreateApplicationDTO {
   @Type(() => Date)
   applied_at?: Date;
 
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  hired_at?: Date;
+
   @IsString()
   @IsOptional()
   source?: string;

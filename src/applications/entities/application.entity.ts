@@ -18,6 +18,9 @@ export class Application {
   @Column({type: 'timestamp', nullable: true, default: () => 'CURRENT_TIMESTAMP'})
   applied_at: Date | null = null;
 
+  @Column({type: 'timestamp', nullable: true})
+  hired_at: Date | null = null;
+
   @Column({type: 'text', nullable: true})
   source: string | null = null;
 
